@@ -14,7 +14,7 @@ namespace BetterRespawnMod
 
         private readonly Harmony harmony = new Harmony(modGUID);
 
-        private static Plugin Instance;
+        internal static Plugin Instance;
 
         internal ManualLogSource mls;
 
@@ -23,6 +23,7 @@ namespace BetterRespawnMod
             mls = BepInEx.Logging.Logger.CreateLogSource(modGUID);
             mls.LogInfo("beepboop beepboop");
 
+            AutoRetryPatch.InitializeConfig(Config);
             MaxDeathDelayPatch.InitializeConfig(Config);
 
             if (Instance == null)
